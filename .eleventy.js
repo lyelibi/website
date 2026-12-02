@@ -15,6 +15,11 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("./src/styles");
   eleventyConfig.addPassthroughCopy("./src/assets");
   eleventyConfig.addPassthroughCopy("./src/scripts");
+  eleventyConfig.addPassthroughCopy("./src/robots.txt");
+
+  // The graph component is inlined via the networkGraph shortcode (fs read),
+  // so it should not also be published as a stray page.
+  eleventyConfig.ignores.add("src/includes/components/**");
 
   eleventyConfig.addPlugin(eleventyNavigationPlugin);
   eleventyConfig.addPlugin(navigationPlugin);
@@ -76,6 +81,16 @@ module.exports = function (eleventyConfig) {
   md.use(mdHighlightjs, { auto: false });
 
   md.use(mathjax3);
+
+  // Lazy-load every image rendered from markdown.
+  const defaultImage = md.renderer.rules.image;
+  md.renderer.rules.image = function (tokens, idx, options, env, self) {
+    tokens[idx].attrSet("loading", "lazy");
+    tokens[idx].attrSet("decoding", "async");
+    return defaultImage
+      ? defaultImage(tokens, idx, options, env, self)
+      : self.renderToken(tokens, idx, options);
+  };
 
   eleventyConfig.setLibrary("md", md);
 

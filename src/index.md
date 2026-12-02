@@ -1,18 +1,23 @@
 ---
 layout: "post.njk"
 title: "Lionel Yelibi"
-description: ""
+description: "Lionel Yelibi is a Statistical Sciences PhD candidate working on graph learning, clustering, information filtering networks and econophysics."
 design:
     columns: '2'
 ---
 
-## Click Me!
+I am a Statistical Sciences PhD candidate based in **Houston**, currently completing my degree under the supervision of **Prof. Tim Gebbie**. My work connects graph learning, clustering and information filtering networks, with applications in finance and complex systems.
+
+[Email](mailto:yelibi@spincitylab.com) · [GitHub](https://github.com/lyelibi) · [LinkedIn](https://www.linkedin.com/in/lionelyelibi/) · [Bluesky](https://bsky.app/profile/spiindoctor.bsky.social) · [Publications](/publications/)
+<!-- TODO: add a Google Scholar link to the line above -->
+
+## Research map
+
+Click a theme to zoom in, and click a post or paper to open it.
 
 {% networkGraph %}
 
 ## About Me
-
-I am a Statistical Sciences PhD candidate based in **Houston**, currently completing my degree under the supervision of **Prof. Tim Gebbie**.
 
 ### Research Focus: Spectral Representation Learning
 
@@ -36,4 +41,4 @@ Key areas of expertise included:
 
 ### Get In Touch
 
-Feel free to reach out to me for potential **collaborations, internships, consulting, and other full-time work opportunities in AI.**
+The best way to reach me is by email at [yelibi@spincitylab.com](mailto:yelibi@spincitylab.com). I am happy to hear about **research collaborations**, and about questions on the work described here.

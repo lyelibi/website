@@ -228,6 +228,44 @@ button {
 @media (max-width: 720px) {
   .main-container {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* compact header instead of a tall stacked menu */
+  .side-nav {
+    text-align: start;
+    line-height: 1.5rem;
+  }
+
+  .side-nav-inner {
+    position: static;
+    padding: 0;
+  }
+
+  .side-nav .site-title {
+    display: block;
+    font-weight: 600;
+  }
+
+  .side-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0.5rem 0;
+    padding: 0;
+  }
+
+  .side-nav ul li {
+    margin: 0;
+  }
+
+  .side-nav .controls {
+    margin-top: 0.25rem;
+  }
+
+  main {
+    min-height: 0;
+    padding-top: 0;
   }
 }
 

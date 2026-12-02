@@ -19,6 +19,11 @@
         --panel-bg: rgba(15, 23, 42, 0.82);
         --panel-border: rgba(148, 163, 184, 0.2);
         --ls: 1;                                /* label scale, set from zoom level */
+        --concept-text: #cbd5e1;
+        --key: #cbd5e1;
+        --spoke: #cbd5e1;
+        --link-hl: #e2e8f0;
+        --card-link: #60a5fa;
         width: 100%;
         height: clamp(540px, 82vh, 860px);
         background: transparent;
@@ -30,6 +35,23 @@
         user-select: none;
         -webkit-user-select: none;
     }
+
+    /* light site theme: swap the palette (the graph was designed on a dark canvas) */
+    body:not(.dark) #graph-container {
+        --text-color: #0f172a;
+        --muted: #475569;
+        --halo: rgba(250, 250, 250, 0.92);
+        --panel-bg: rgba(255, 255, 255, 0.9);
+        --panel-border: rgba(15, 23, 42, 0.18);
+        --concept-text: #334155;
+        --key: #64748b;
+        --spoke: #94a3b8;
+        --link-hl: #334155;
+        --card-link: #1d4ed8;
+    }
+    /* theme colours are bright; darken the coloured region labels on a light page */
+    body:not(.dark) #graph-container .kg-card .title { color: color-mix(in srgb, var(--tc) 62%, #000) !important; }
+    body:not(.dark) #graph-container .region-label { fill: color-mix(in srgb, var(--c) 58%, #000); }
 
     #project-network {
         width: 100%;
@@ -56,7 +78,7 @@
         transition: stroke-opacity 0.25s, stroke-width 0.25s;
     }
     #graph-container .link.cross { stroke: #94a3b8; stroke-opacity: 0.14; stroke-dasharray: 3 4; }
-    #graph-container .link.spoke { stroke: #cbd5e1; stroke-opacity: 0.16; stroke-width: 1.8px; }
+    #graph-container .link.spoke { stroke: var(--spoke); stroke-opacity: 0.16; stroke-width: 1.8px; }
 
     /* ---------- nodes ---------- */
     #graph-container .node { cursor: pointer; touch-action: none; transition: opacity 0.25s; }
@@ -93,7 +115,7 @@
     #graph-container .node-thesis text  { font-size: calc(14px * var(--ls)); font-weight: 500; font-style: italic; }
     #graph-container .node-theme text   { font-size: calc(15.5px * var(--ls)); font-weight: 600; letter-spacing: 0.01em; }
     #graph-container .node-project text { font-size: calc(13px * var(--ls)); }
-    #graph-container .node-concept text { font-size: calc(11.5px * var(--ls)); fill: #cbd5e1; opacity: 0; }
+    #graph-container .node-concept text { font-size: calc(11.5px * var(--ls)); fill: var(--concept-text); opacity: 0; }
     #project-network.zoomed .node-concept text { opacity: 1; }
     #project-network.overview .node-project text,
     #project-network.overview .node-thesis text { opacity: 0; }
@@ -119,7 +141,7 @@
     #project-network.has-highlight .node.hl text { opacity: 1; }
     #project-network.has-highlight .link        { stroke-opacity: 0.035; }
     #project-network.has-highlight .link.hl     { stroke-opacity: 0.9; stroke-width: 2px; }
-    #project-network.has-highlight .link.cross.hl { stroke: #e2e8f0; stroke-opacity: 0.7; }
+    #project-network.has-highlight .link.cross.hl { stroke: var(--link-hl); stroke-opacity: 0.7; }
     #project-network.has-highlight .hull        { opacity: 0.35; }
 
     /* ---------- overlay panels ---------- */
@@ -156,8 +178,8 @@
         border-top: 1px solid var(--panel-border); color: var(--muted); font-size: 12px;
     }
     #graph-container .kg-key span { display: flex; align-items: center; gap: 6px; }
-    #graph-container .kg-key .ring { width: 10px; height: 10px; border-radius: 50%; border: 2px dashed #cbd5e1; }
-    #graph-container .kg-key .fill { width: 12px; height: 12px; border-radius: 50%; background: #cbd5e1; }
+    #graph-container .kg-key .ring { width: 10px; height: 10px; border-radius: 50%; border: 2px dashed var(--key); }
+    #graph-container .kg-key .fill { width: 12px; height: 12px; border-radius: 50%; background: var(--key); }
 
     #graph-container .kg-tools { top: 12px; right: 12px; display: flex; gap: 6px; padding: 6px; }
     #graph-container .kg-tools input {
@@ -175,7 +197,7 @@
     #graph-container .kg-card .title { font-weight: 600; font-size: 15px; }
     #graph-container .kg-card .meta  { color: var(--muted); font-size: 12px; margin: 2px 0 4px; }
     #graph-container .kg-card .desc  { font-size: 13px; }
-    #graph-container .kg-card a      { color: #60a5fa; text-decoration: none; font-weight: 500; }
+    #graph-container .kg-card a      { color: var(--card-link); text-decoration: none; font-weight: 500; }
     #graph-container .kg-card a:hover { text-decoration: underline; }
     #graph-container .kg-card .hint  { color: var(--muted); font-size: 12.5px; }
 
@@ -186,6 +208,7 @@
     #graph-container .kg-hint.show { opacity: 1; }
 
     @media (max-width: 640px) {
+        #graph-container { height: clamp(380px, 62vh, 520px); }
         #graph-container .kg-tools input { display: none; }
         #graph-container .kg-card { right: 12px; max-width: none; }
     }
@@ -293,7 +316,7 @@
         // ---- Graph learning ----
         { id: "NeurIPS", label: "NeurIPS 2025", type: "project", theme: "graphml", status: "post", url: "/posts/neurips2025/",
           desc: "Blog post." },
-        { id: "MSIMAP", label: "MS-IMAP", type: "project", theme: "graphml", status: "preprint",
+        { id: "MSIMAP", label: "MS-IMAP", type: "project", theme: "graphml", status: "published",
           url: "https://arxiv.org/abs/2406.02778",
           desc: "A multi-scale graph embedding approach for interpretable manifold learning." },
         { id: "GraphRecovery", label: "Graph Recovery under GMRFs", type: "project", theme: ["graphml", "filtering"], status: "ongoing",
@@ -352,8 +375,6 @@
         { id: "IsingFin", label: "Ising Model in Finance", type: "project", theme: ["complexity", "physics"], status: "post",
           url: "/posts/isingmodel_finance/",
           desc: "Interacting-spin models as a lens on collective behaviour in markets." },
-        { id: "Matchups", label: "Matchups in Multi-Strategy Games", type: "project", theme: "complexity", status: "ongoing",
-          desc: "Agents on an evolving interaction network choosing strategies whose pairwise matchups decide who wins." },
         { id: "TxFlow", label: "Transaction-Flow Networks", type: "project", theme: ["complexity", "finance"], status: "ongoing",
           desc: "Modelling an economy as a network of transaction flows, with applications to credit risk and stress testing." },
         { id: "ECIInvest", label: "Economic Complexity & Investing", type: "project", theme: "complexity", status: "ongoing",
@@ -362,7 +383,6 @@
         { id: "InteractingAgents", label: "Interacting Agents", type: "concept", theme: "complexity" },
         { id: "Collective", label: "Collective Behaviour", type: "concept", theme: "complexity" },
         { id: "EvolvingNetworks", label: "Evolving Networks", type: "concept", theme: "complexity" },
-        { id: "GameTheory", label: "Game Theory", type: "concept", theme: "complexity" },
         { id: "ECI", label: "Economic Complexity", type: "concept", theme: "complexity" },
         { id: "FinNetworks", label: "Financial Networks", type: "concept", theme: "complexity" },
         { id: "SystemicRisk", label: "Systemic Risk", type: "concept", theme: "complexity" },
@@ -431,8 +451,6 @@
 
         // complexity
         ["IsingFin", "Ising"], ["IsingFin", "Collective"], ["IsingFin", "ABM"], ["IsingFin", "InteractingAgents"],
-        ["Matchups", "GameTheory"], ["Matchups", "EvolvingNetworks"], ["Matchups", "Boltzmann"],
-        ["Matchups", "TMFG"], ["Matchups", "ABM"],
         ["TxFlow", "FinNetworks"], ["TxFlow", "CreditRisk"], ["TxFlow", "StressTesting"], ["TxFlow", "ABM"],
         ["TxFlow", "SystemicRisk"],
         ["ECIInvest", "ECI"], ["ECIInvest", "ABM"], ["ECIInvest", "SyntheticData"],
@@ -552,6 +570,7 @@
         .data(THEMES).join("text")
         .attr("class", "region-label")
         .attr("fill", t => t.color)
+        .style("--c", t => t.color)
         .text(t => t.label.toUpperCase());
     region.attr("text-anchor", "middle").each(function (t) {
         t.textEl = this;
@@ -561,7 +580,7 @@
     /* ---- overlay UI ---- */
     const ui = d3.select(wrapper);
     const legend = ui.append("div").attr("class", "kg-panel kg-legend")
-        .html(`<details ${wrapper.clientWidth < 640 ? "" : "open"}><summary>Themes</summary><ul></ul>
+        .html(`<details><summary>Themes</summary><ul></ul>
                <div class="kg-key"><span><i class="fill"></i>Published / post</span><span><i class="ring"></i>In progress</span></div></details>`);
     const legendItems = legend.select("ul").selectAll("li").data(THEMES).join("li")
         .append("button").attr("type", "button")
@@ -798,7 +817,7 @@
     /* =====================================================================
        6. HIGHLIGHT, FOCUS, SEARCH, INFO CARD
        ===================================================================== */
-    let hoverNode = null, focus = null, themeFocus = null, query = "", lastPointer = "mouse";
+    let hoverNode = null, focus = null, themeFocus = null, query = "", lastPointer = window.matchMedia("(pointer: coarse)").matches ? "touch" : "mouse";
     wrapper.addEventListener("pointerdown", e => { lastPointer = e.pointerType || "mouse"; }, true);
 
     function setHighlight(nodeSet, linkTest) {
@@ -843,7 +862,7 @@
         const theme = n.themes.length ? n.themes.map(t => themeById.get(t).label).join(" · ") : "";
         const meta = [TYPE[n.type], STATUS[n.status], n.type !== "theme" ? theme : null,
                       `${adjacency.get(n.id).size - 1} connections`].filter(Boolean).join("  ·  ");
-        card.html(`<div class="title" style="color:${n.type === "center" ? "#f8fafc" : colorOf(n)}">${n.label}</div>
+        card.html(`<div class="title" style="--tc:${n.type === "center" ? "var(--text-color)" : colorOf(n)};color:var(--tc)">${n.label}</div>
                    <div class="meta">${meta}</div>
                    ${n.desc ? `<div class="desc">${n.desc}${linkFor(n)}</div>` : (linkFor(n) ? `<div class="desc">${linkFor(n)}</div>` : "")}`);
     }

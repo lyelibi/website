@@ -2,7 +2,7 @@
 layout: "base.njk"
 ---
 
-{% if image %}
+{% if image and image is string %}
   <div class="thumbnail-container">
       <img src="{{ image }}" alt="{{ imageAlt }}">
   </div>

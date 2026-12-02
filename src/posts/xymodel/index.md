@@ -85,4 +85,4 @@ The snapshots in the top row perfectly illustrate the unbinding mechanism:
 
 ## Conclusion
 
-The XY model demonstrates that phase transitions can be driven by more than just local symmetry breaking. By moving to continuous spins, we uncovered a transition driven by global topological topology—the unbinding of vortex defects. This concept has since become fundamental in understanding phenomena ranging from superfluid helium to exotic states of quantum matter.
+The XY model demonstrates that phase transitions can be driven by more than just local symmetry breaking. By moving to continuous spins, we uncovered a transition driven by global topology—the unbinding of vortex defects. This concept has since become fundamental in understanding phenomena ranging from superfluid helium to exotic states of quantum matter.
